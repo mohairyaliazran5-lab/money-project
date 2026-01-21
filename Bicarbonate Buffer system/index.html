@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physiological Study: Bicarbonate Buffer System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initializeSystem()">
+
+<div class="main-layout">
+  <nav class="side-nav">
+    <div class="nav-header">
+      <div class="journal-meta">MEDICAL SCIENCES</div>
+      <h1 class="nav-title">The Bicarbonate Buffer System</h1>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showSection('notes', this)">LECTURE NOTES</button>
+      <button class="nav-btn" onclick="showSection('flashcards', this)">TERMINOLOGY (10)</button>
+      <button class="nav-btn" onclick="showSection('quiz', this)">ASSESSMENT (15)</button>
+    </div>
+    <div class="nav-footer">
+      <p>Academic Module v6.0</p>
+    </div>
+  </nav>
+
+  <main class="content-wrapper">
+    <div class="paper-container">
+      
+      <section id="notes" class="slide-section" style="display: block; opacity: 1;">
+        <article class="paper-section">
+          <h2>1.0 Functional Definition of Buffers</h2>
+          <p>In biological systems, <strong>buffers</strong> are solutions containing both an acidic component and a neutral component. Their primary purpose is to maintain the standard pH level of the body. They function as a "chemical sponge":</p>
+          <ul>
+            <li>They <strong>absorb</strong> acid ($H^+$ ions) when there is an excess.</li>
+            <li>They <strong>release</strong> acid when there is a deficit.</li>
+          </ul>
+          
+          <div class="image-container">
+            <img src="buffer1.jpeg" alt="Buffer Sponge Analogy" class="note-img">
+            <p class="img-caption">Figure 1: The 'Sponge' mechanism of homeostatic buffers.</p>
+          </div>
+
+          <div class="sidebar-box">
+            <h4>Primary Body Buffers:</h4>
+            <p>The human body relies on three main systems: <strong>Bicarbonate</strong> (the key system), <strong>Protein</strong>, and <strong>Phosphate</strong>.</p>
+          </div>
+        </article>
+
+        <article class="paper-section">
+          <h2>2.0 The Formula and Acid Dynamics</h2>
+          <p>The Bicarbonate system is governed by a reversible equilibrium. When acid is added, $H^+$ ions increase and combine with Bicarbonate to form Carbonic Acid ($H_2CO_3$).</p>
+          
+          <div class="image-container">
+            <img src="buffer2.jpeg" alt="Chemical Equilibrium Diagram" class="note-img">
+            <p class="img-caption">Figure 2: Component breakdown of the Bicarbonate system.</p>
+          </div>
+
+          <div class="equation-box highlight-eqn">
+            $H^{+} + HCO_{3}^{-} \longleftrightarrow H_{2}CO_{3} \longleftrightarrow H_{2}O + CO_{2}$
+          </div>
+
+          <h4>The Forward Reaction</h4>
+          <p>During acid addition, $H^+$ concentration increases while Bicarbonate decreases. Carbonic Acid then dissociates into Water and $CO_2$, which is exhaled by the lungs, causing the pH to increase back to normal.</p>
+        </article>
+
+        <article class="paper-section">
+          <h2>3.0 Respiratory Regulation & Ventilation</h2>
+          <p>The body adjusts $CO_2$ elimination through the lungs via two respiratory states:</p>
+          
+          <div class="image-container">
+            <img src="buffer3.jpeg" alt="Respiratory Compensation" class="note-img">
+            <p class="img-caption">Figure 3: Respiratory pathways for pH correction.</p>
+          </div>
+
+          <div class="observation-box">
+            <h4>The Hypoventilation State (Reversed Equilibrium)</h4>
+            <p>In <strong>Hypoventilation</strong> (deficient breathing), $CO_2$ accumulates and combines with water to form Carbonic Acid. This dissociates into Bicarbonate and Hydrogen Ions, causing the <strong>pH to drop</strong>.</p>
+          </div>
+
+          <div class="image-container">
+            <img src="buffer4.jpeg" alt="Ventilation States" class="note-img">
+            <p class="img-caption">Figure 4: Visualizing Hyper and Hypoventilation effects.</p>
+          </div>
+        </article>
+
+        <article class="paper-section">
+          <h2>4.0 Clinical Blood pH Thresholds</h2>
+          <p>Normal blood pH must remain between <strong>7.35 and 7.45</strong>. Deviations are dangerous:</p>
+          
+          <div class="image-container">
+            <img src="buffer5.jpeg" alt="pH Scale" class="note-img">
+            <p class="img-caption">Figure 5: Clinical classification of blood pH levels.</p>
+          </div>
+          <ul>
+            <li><strong>Acidosis:</strong> pH < 7.35</li>
+            <li><strong>Alkalosis:</strong> pH > 7.45</li>
+            <li><strong>Death:</strong> pH 6.0 or 9.0</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="flashcards" class="slide-section">
+        <h2 class="center">Terminology Recall</h2>
+        <div class="flashcard-viewer" id="flashcard-container"></div>
+        <div class="flash-nav">
+          <button class="f-btn" onclick="changeCard(-1)">PREV</button>
+          <span id="card-index">1 / 10</span>
+          <button class="f-btn" onclick="changeCard(1)">NEXT</button>
+        </div>
+      </section>
+
+      <section id="quiz" class="slide-section">
+        <h2 class="center">Assessment Protocol</h2>
+        <div id="quiz-list"></div>
+        <div id="quiz-result"></div>
+        <div id="final-review" class="paper-section" style="display:none; border-top: 2px solid #333; margin-top: 40px;">
+          <h3>Summary Data Table</h3>
+          <table class="academic-table">
+            <tr><th>pH Value</th><th>Classification</th></tr>
+            <tr><td>7.35 - 7.45</td><td>Physiological Normal</td></tr>
+            <tr><td>7.0 - 7.34</td><td>Acidosis</td></tr>
+            <tr><td>7.46 - 7.8</td><td>Alkalosis</td></tr>
+            <tr><td>6.0 / 9.0</td><td>Fatal Range (Death)</td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  let currentCardIndex = 0;
+  let score = 0;
+  let answeredCount = 0;
+
+  const cardData = [
+    {q: "What is the primary extracellular buffer?", a: "Bicarbonate"},
+    {q: "Which organ regulates CO2 elimination?", a: "The Lungs"},
+    {q: "What does Carbonic Acid dissociate into?", a: "Water and Carbon Dioxide"},
+    {q: "Define Hyperventilation.", a: "Excessive breathing to eliminate CO2 and raise pH"},
+    {q: "Define Hypoventilation.", a: "Deficient breathing leading to CO2 accumulation and pH drop"},
+    {q: "What is the 'Sponge' analogy?", a: "Buffers absorb H+ when high and release it when low"},
+    {q: "Normal blood pH range?", a: "7.35 - 7.45"},
+    {q: "Lethal acidic pH level?", a: "6.0"},
+    {q: "Two other body buffers?", a: "Protein and Phosphate"},
+    {q: "Chemical symbol for Carbonic Acid?", a: "H2CO3"}
+  ];
+
+  const quizData = [
+    "Normal blood pH is 7.35-7.45.", "True",
+    "Hypoventilation causes pH to increase.", "False",
+    "Bicarbonate is the most critical buffer.", "True",
+    "Carbonic Acid forms when CO2 combines with Water.", "True",
+    "Hyperventilation decreases CO2 levels.", "True",
+    "pH 6.0 is considered a safe level.", "False",
+    "Buffers release H+ when there is too little acid.", "True",
+    "Hydrogen ion increase causes Bicarbonate decrease.", "True",
+    "Alkalosis is defined as pH below 7.35.", "False",
+    "Phosphate is a secondary buffer system.", "True",
+    "Respiratory system regulates CO2 elimination.", "True",
+    "The chemical equilibrium only works in one direction.", "False",
+    "pH 9.0 is a lethal state.", "True",
+    "Carbonic Acid is represented as H2CO3.", "True",
+    "Blood pH 7.20 is classified as Acidosis.", "True"
+  ];
+
+  function initializeSystem() { renderFlashcards(); renderQuiz(); }
+
+  function renderFlashcards() {
+    const container = document.getElementById('flashcard-container');
+    container.innerHTML = cardData.map((c, i) => `
+      <div class="flashcard ${i===0?'active-card':''}" onclick="this.classList.toggle('flipped')">
+        <div class="inner"><div class="front">${c.q}</div><div class="back">${c.a}</div></div>
+      </div>`).join('');
+  }
+
+  function changeCard(dir) {
+    const cards = document.querySelectorAll('.flashcard');
+    cards[currentCardIndex].classList.remove('active-card', 'flipped');
+    currentCardIndex = (currentCardIndex + dir + cards.length) % cards.length;
+    cards[currentCardIndex].classList.add('active-card');
+    document.getElementById('card-index').innerText = `${currentCardIndex + 1} / 10`;
+  }
+
+  function renderQuiz() {
+    const list = document.getElementById('quiz-list');
+    for(let i=0; i < quizData.length; i+=2) {
+      const qNum = (i/2) + 1;
+      list.innerHTML += `<div class="q">${qNum.toString().padStart(2, '0')}. ${quizData[i]} 
+        <button onclick="handleQuiz(this, true, '${quizData[i+1]}')">TRUE</button>
+        <button onclick="handleQuiz(this, false, '${quizData[i+1]}')">FALSE</button></div>`;
+    }
+  }
+
+  function handleQuiz(btn, userSelection, correctStr) {
+    if(btn.parentElement.classList.contains('locked')) return;
+    const isCorrect = (userSelection === (correctStr === "True"));
+    btn.parentElement.classList.add('locked');
+    answeredCount++;
+    if(isCorrect) { score++; btn.style.background = "#d1fae5"; }
+    else { btn.style.background = "#fee2e2"; }
+    if(answeredCount === 15) {
+      document.getElementById('quiz-result').innerHTML = `Assessment Complete: ${score} / 15`;
+      document.getElementById('final-review').style.display = 'block';
+    }
+  }
+
+  function showSection(id, btn) {
+    document.querySelectorAll('.slide-section').forEach(s => { s.style.display = 'none'; s.style.opacity = '0'; });
+    const target = document.getElementById(id);
+    target.style.display = 'block';
+    setTimeout(() => { target.style.opacity = '1'; }, 50);
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

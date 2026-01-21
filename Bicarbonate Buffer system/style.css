@@ -1,0 +1,112 @@
+:root {
+  --primary-navy: #1a365d;
+  --text-dark: #0f172a;
+  --accent-gold: #b7791f;
+  --paper-white: rgba(255, 255, 255, 0.72); 
+  --eqn-bg: rgba(26, 54, 93, 0.1);
+}
+
+body { 
+  background-image: url('your_image.jpeg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  color: var(--text-dark); 
+  font-family: 'Georgia', serif; 
+  margin: 0;
+}
+
+/* SIDEBAR LAYOUT */
+.main-layout { display: flex; min-height: 100vh; }
+
+.side-nav {
+  width: 280px;
+  background: rgba(15, 23, 42, 0.85); /* Darker backdrop for text visibility */
+  backdrop-filter: blur(20px);
+  color: white;
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0;
+  border-right: 4px solid var(--accent-gold);
+}
+
+.nav-header { 
+  padding: 20px 30px; 
+  margin-bottom: 50px; 
+  background: rgba(255, 255, 255, 0.1); /* Visible highlight for topic area */
+  border-radius: 0 10px 10px 0;
+}
+.nav-title { font-size: 1.3rem; line-height: 1.2; margin-top: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.journal-meta { font-family: Arial; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.9; font-weight: bold; }
+
+.nav-links { flex-grow: 1; }
+.nav-btn {
+  width: 100%;
+  background: none; border: none;
+  color: rgba(255,255,255,0.7);
+  padding: 20px 30px;
+  text-align: left;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+.nav-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+.nav-btn.active { background: rgba(183, 121, 31, 0.2); color: white; border-left: 6px solid var(--accent-gold); }
+
+/* CONTENT AREA */
+.content-wrapper { margin-left: 280px; flex-grow: 1; padding: 40px; }
+.paper-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--paper-white);
+  padding: 60px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* IMAGE & NOTE STYLES */
+.image-container { text-align: center; margin: 30px 0; background: rgba(255,255,255,0.4); padding: 15px; border-radius: 12px; }
+.note-img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e0; }
+.img-caption { font-size: 0.9rem; color: var(--primary-navy); font-style: italic; margin-top: 10px; }
+
+/* SCIENTIFIC GOLD EQUATION */
+.highlight-eqn {
+  color: var(--accent-gold) !important;
+  background: var(--eqn-bg) !important;
+  border: 2px solid var(--accent-gold) !important;
+  font-size: 1.6rem !important;
+  text-shadow: 1px 1px 0px white;
+}
+.equation-box { text-align: center; font-weight: bold; padding: 35px; border-radius: 12px; margin: 25px 0; }
+.sidebar-box { background: rgba(235, 248, 255, 0.6); border-left: 6px solid var(--primary-navy); padding: 15px; margin: 20px 0; }
+.observation-box { background: rgba(255, 250, 240, 0.6); border: 1px solid #feebc8; padding: 15px; margin: 15px 0; border-radius: 8px; }
+
+/* FLASHCARDS FIX: Added margin-bottom to separate from buttons */
+.flashcard-viewer { min-height: 320px; display: flex; justify-content: center; align-items: center; margin-bottom: 40px; }
+.flashcard { display: none; width: 100%; max-width: 450px; height: 250px; perspective: 1000px; cursor: pointer; }
+.flashcard.active-card { display: block; }
+.inner { position: relative; width: 100%; height: 100%; transition: 0.6s; transform-style: preserve-3d; }
+.flashcard.flipped .inner { transform: rotateY(180deg); }
+.front, .back {
+  position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px; border-radius: 15px; text-align: center; font-size: 1.2rem;
+}
+.front { background: white; color: var(--primary-navy); border: 1px solid #cbd5e0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.back { background: var(--primary-navy); color: white; transform: rotateY(180deg); }
+.f-btn { background: var(--primary-navy); color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+/* QUIZ */
+.q { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 15px 0; }
+.q button { margin: 10px 5px 0 0; padding: 8px 15px; cursor: pointer; border-radius: 4px; border: 1px solid var(--primary-navy); background: rgba(255,255,255,0.5); }
+#quiz-result { text-align: center; font-weight: bold; margin-top: 30px; font-size: 1.3rem; color: var(--primary-navy); }
+.center { text-align: center; }
+.academic-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.academic-table th, .academic-table td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.slide-section { display: none; opacity: 0; transition: 0.4s; }
